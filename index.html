@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6f1">
+  <title>For my lablab — Happy Birthday!</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #493743;
+      --muted: #876f81;
+      --pink: #f27e9b;
+      --pink-dark: #dd5f83;
+      --shadow: 0 20px 60px rgb(124 77 103 / 12%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 18%, rgb(255 218 228 / 72%), transparent 29rem),
+        radial-gradient(ellipse at 92% 70%, rgb(230 220 255 / 68%), transparent 32rem),
+        radial-gradient(#f5b5c4 1px, transparent 1px),
+        #fff6f1;
+      background-size: auto, auto, 23px 23px, auto;
+      background-attachment: fixed;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    button { font: inherit; }
+
+    .page {
+      position: relative;
+      width: min(100% - 32px, 960px);
+      margin: 0 auto;
+      padding: 28px 0 240px;
+      overflow: hidden;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .topline span { color: var(--pink); }
+
+    .hero {
+      position: relative;
+      padding: 64px 20px 30px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border: 1px solid #f7dce5;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 72%);
+      color: var(--pink-dark);
+      font-size: .85rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin: 17px auto 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.7rem, 8vw, 5.7rem);
+      font-weight: 700;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+
+    h1 em {
+      position: relative;
+      display: inline-block;
+      color: var(--pink-dark);
+      font-weight: 400;
+    }
+
+    h1 em::after {
+      position: absolute;
+      right: 3%;
+      bottom: -7px;
+      left: 3%;
+      height: 8px;
+      border-top: 3px dashed #f3a5b8;
+      content: "";
+      transform: rotate(-2deg);
+    }
+
+    .hero-copy {
+      max-width: 470px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .cat-doodle {
+      position: absolute;
+      top: 76px;
+      right: max(4%, calc((100% - 850px) / 2));
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      transform: rotate(12deg);
+      filter: drop-shadow(0 6px 6px rgb(73 55 67 / 10%));
+    }
+
+    .cat-doodle.left {
+      top: 205px;
+      right: auto;
+      left: max(4%, calc((100% - 850px) / 2));
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      transform: rotate(-12deg);
+    }
+
+    .kitty-sticker {
+      position: absolute;
+      top: 57px;
+      right: max(4%, calc((100% - 850px) / 2));
+      display: grid;
+      width: 108px;
+      height: 108px;
+      place-items: center;
+      border: 2px solid #fff;
+      border-radius: 35% 45% 38% 48%;
+      background: #ffe4e9;
+      box-shadow: 0 8px 20px rgb(124 77 103 / 14%);
+      transform: rotate(9deg);
+      animation: kitty-bob 3s ease-in-out infinite;
+    }
+
+    .kitty-sticker svg { width: 88px; overflow: visible; }
+
+    .kitty-caption {
+      position: absolute;
+      right: -17px;
+      bottom: -10px;
+      padding: 3px 9px;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      background: #fff9d9;
+      color: #966a55;
+      font-size: .68rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .letter-card {
+      position: relative;
+      width: min(100%, 700px);
+      margin: 15px auto 0;
+      padding: 31px;
+      border: 2px solid rgb(255 255 255 / 96%);
+      border-radius: 28px;
+      background: rgb(255 255 255 / 82%);
+      box-shadow: var(--shadow), inset 0 0 0 1px #f8dce4;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .letter-card::before,
+    .letter-card::after {
+      position: absolute;
+      color: #f3a5b8;
+      content: "♡";
+      font-size: 1.3rem;
+    }
+
+    .letter-card::before { top: 16px; left: 22px; transform: rotate(-15deg); }
+    .letter-card::after { right: 23px; bottom: 17px; color: #b7a4ec; transform: rotate(12deg); }
+
+    .envelope {
+      display: grid;
+      width: 106px;
+      height: 83px;
+      margin: 0 auto 15px;
+      place-items: center;
+      border: 1px solid #f6cbd7;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #fff1f4, #ffe2e9);
+      font-size: 2.8rem;
+      box-shadow: 0 9px 22px rgb(221 95 131 / 13%);
+      transform: rotate(-4deg);
+      transition: transform .25s ease;
+    }
+
+    .letter-card:hover .envelope { transform: rotate(4deg) translateY(-3px); }
+
+    .letter-card h2 {
+      margin: 5px 0 7px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+    }
+
+    .letter-hint {
+      margin: 0 auto 20px;
+      color: var(--muted);
+    }
+
+    .open-button {
+      padding: 12px 21px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f58cab, #eb7091);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgb(221 95 131 / 25%);
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+
+    .open-button::after { margin-left: 7px; content: "♡"; }
+
+    .open-button:hover {
+      background: var(--pink-dark);
+      box-shadow: 0 10px 24px rgb(221 95 131 / 32%);
+      transform: translateY(-2px);
+    }
+
+    .open-button:focus-visible {
+      outline: 3px solid #bb9be7;
+      outline-offset: 4px;
+    }
+
+    .letter {
+      max-width: 570px;
+      margin: 28px auto 0;
+      padding: 25px clamp(18px, 5vw, 38px);
+      border: 1px dashed #efc3cf;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fffaf7, #fff4f7);
+      text-align: left;
+      animation: unfold .55s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .letter[hidden] { display: none; }
+
+    .letter .salutation {
+      margin-top: 0;
+      color: var(--pink-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .letter p { margin: 0 0 15px; }
+    .letter .signoff { margin-bottom: 0; font-weight: 800; }
+
+    .music {
+      position: fixed;
+      z-index: 10;
+      right: 16px;
+      bottom: 16px;
+      width: min(370px, calc(100vw - 32px));
+    }
+
+    .music-card {
+      width: 100%;
+      padding: 13px;
+      border: 2px solid #fff;
+      border-radius: 20px;
+      background: rgb(255 246 249 / 94%);
+      box-shadow: 0 12px 34px rgb(73 55 67 / 20%);
+      backdrop-filter: blur(12px);
+    }
+
+    .music-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 3px 9px;
+    }
+
+    .music-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 14px;
+      background: #fff;
+      font-size: 1.35rem;
+      box-shadow: 0 5px 14px rgb(124 77 103 / 9%);
+      transform: rotate(-7deg);
+    }
+
+    .music-heading .section-label { margin-bottom: 0; font-size: .64rem; }
+
+    .music-heading h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .music-note {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: .73rem;
+    }
+
+    .spotify-player {
+      display: block;
+      width: 100%;
+      height: 80px;
+      border: 0;
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    .spotify-link {
+      display: inline-block;
+      margin: 5px 0 0 2px;
+      color: #66518a;
+      font-size: .73rem;
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .spotify-link:hover { color: var(--pink-dark); }
+
+    .memes {
+      padding: 64px 0 10px;
+      text-align: center;
+    }
+
+    .section-label {
+      margin: 0 0 7px;
+      color: var(--pink-dark);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .memes h2 {
+      margin: 0 0 24px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      letter-spacing: -.03em;
+    }
+
+    .meme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .meme {
+      position: relative;
+      display: flex;
+      min-height: 190px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      border: 2px solid rgb(255 255 255 / 95%);
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgb(124 77 103 / 8%);
+      transition: transform .2s ease;
+    }
+
+    .meme::before {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      color: rgb(221 95 131 / 42%);
+      content: "✿";
+      font-size: 1.1rem;
+    }
+
+    .meme:hover { transform: translateY(-5px) rotate(-1deg); }
+    .meme:nth-child(1) { background: #fff0ed; }
+    .meme:nth-child(2) { background: #f0ebff; }
+    .meme:nth-child(3) { background: #fff1d9; }
+
+    .meme-cat {
+      margin-bottom: 8px;
+      font-size: 3.2rem;
+      line-height: 1.15;
+      filter: drop-shadow(0 4px 2px rgb(73 55 67 / 9%));
+    }
+
+    .meme strong { font-size: .98rem; line-height: 1.35; }
+    .meme small { margin-top: 6px; color: var(--muted); font-size: .78rem; }
+
+    .footer {
+      padding: 47px 12px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    .footer .tiny-heart { color: var(--pink-dark); }
+
+    .heart {
+      position: fixed;
+      z-index: 3;
+      pointer-events: none;
+      animation: float-away 1.7s ease-out forwards;
+    }
+
+    @keyframes unfold {
+      from { opacity: 0; transform: translateY(-10px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes float-away {
+      from { opacity: 1; transform: translate(0, 0) scale(.7) rotate(0); }
+      to { opacity: 0; transform: translate(var(--drift), -120px) scale(1.4) rotate(20deg); }
+    }
+
+    @keyframes kitty-bob {
+      0%, 100% { transform: rotate(9deg) translateY(0); }
+      50% { transform: rotate(5deg) translateY(-5px); }
+    }
+
+    @media (max-width: 640px) {
+      .page { width: min(100% - 22px, 960px); padding-top: 20px; }
+      .hero { padding: 56px 10px 25px; }
+      .kitty-sticker { top: 7px; right: 7px; width: 76px; height: 76px; }
+      .kitty-sticker svg { width: 63px; }
+      .kitty-caption { right: -13px; font-size: .58rem; }
+      .cat-doodle.left { top: 220px; left: 4px; }
+      .letter-card { padding: 25px 18px; border-radius: 23px; }
+      .music { right: 10px; bottom: 10px; width: min(360px, calc(100vw - 20px)); }
+      .music-card { padding: 11px; border-radius: 18px; }
+      .meme-grid { grid-template-columns: 1fr; gap: 12px; }
+      .meme { min-height: 150px; }
+      .memes { padding-top: 52px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline"><span>♥</span> a little birthday surprise <span>♥</span></div>
+
+    <header class="hero">
+      <div class="kitty-sticker" aria-hidden="true">
+        <svg viewBox="0 0 120 112" role="presentation">
+          <path d="M25 43 20 12 48 30Q60 25 72 30L100 12 95 43Q106 55 105 72 102 101 60 103 18 101 15 72 14 55 25 43Z" fill="#fffdfb" stroke="#754f62" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+          <path d="m29 37-3-15 15 12m50 3 3-15-15 12" fill="#f7b4c5"/>
+          <path d="M39 61q5 7 10 0m22 0q5 7 10 0" fill="none" stroke="#754f62" stroke-linecap="round" stroke-width="4"/>
+          <path d="m56 70 4 3 4-3q-4-4-8 0Z" fill="#ee7e9c"/>
+          <path d="M60 73q-2 8-8 5m8-5q2 8 8 5" fill="none" stroke="#754f62" stroke-linecap="round" stroke-width="2.5"/>
+          <ellipse cx="35" cy="74" rx="8" ry="4" fill="#ffc8d4"/>
+          <ellipse cx="85" cy="74" rx="8" ry="4" fill="#ffc8d4"/>
+          <path d="m40 71-15-3m15 8-15 2m55-7 15-3m-15 8 15 2" fill="none" stroke="#a27e8e" stroke-linecap="round" stroke-width="2"/>
+        </svg>
+        <span class="kitty-caption">pspsps!</span>
+      </div>
+      <div class="cat-doodle left" aria-hidden="true">🐾</div>
+      <div class="eyebrow">🎂 made with love (and cat energy)</div>
+      <h1>Happy birthday,<br><em>lablab ko!</em></h1>
+      <p class="hero-copy">A tiny little corner of the internet, made just for you. Open your letter, birthday girl ♡</p>
+    </header>
+
+    <section class="letter-card" aria-labelledby="letter-title">
+      <div class="envelope" aria-hidden="true">💌</div>
+      <h2 id="letter-title">One very important letter</h2>
+      <p class="letter-hint">The delivery cat has been waiting patiently...</p>
+      <button class="open-button" id="open-letter" type="button" aria-expanded="false" aria-controls="birthday-letter">
+        Open your letter
+      </button>
+      <article class="letter" id="birthday-letter" hidden>
+        <p class="salutation">Hello maldita koo,</p>
+        <p>For fun lng, ginawa koto kasi I think I didn't put enough effort sa ibinigay ko sayong gift. I hope you have a great birthday lablab ko. I wish for you to have a good and better life, and I hope sa tuwing magkaaway tayo, wag mo sanang isipin na tigilan tong relasyon nato.</p>
+        <p>If ever wala ako minsan sa tabi mo sana iniisip mo parin health mo. Isipin modin sana na kung may dumadating man sayo na problema, lagi mo sanang tatandaan na nandito lng ako palagi na handang makinig sayo.</p>
+        <p>Sorry kung eto lng kinaya ko ngayong taon, dahil yun nga madami pang pumipigil HAHAHAHAHAH. Pero I'm going to reassure you right now na next time na birthday mo mas papabonggahan ko lalo ang ibibigay ko sayo.</p>
+        <p>Pero sana I hope you appreciate what I've given you for right now, dahil sadyang eto palang po tlga magagawa ko para sayo.</p>
+        <p class="signoff">And again, HAPPY BIRTHDAY LABLABKOOO!<br>ILOVEYOUSOMUCH IN EVERY UNIVERSE LABLAB KOO :)</p>
+      </article>
+    </section>
+
+    <section class="memes" aria-labelledby="meme-title">
+      <p class="section-label">official birthday cat department</p>
+      <h2 id="meme-title">A few very serious messages</h2>
+      <div class="meme-grid">
+        <div class="meme">
+          <div class="meme-cat" aria-hidden="true">😼</div>
+          <strong>When you say “I'm fine”<br>but haven't had water</strong>
+          <small>hydration check, lablab!</small>
+        </div>
+        <div class="meme">
+          <div class="meme-cat" aria-hidden="true">😿</div>
+          <strong>Me when you think<br>you have to face it alone</strong>
+          <small>your personal listener is on call</small>
+        </div>
+        <div class="meme">
+          <div class="meme-cat" aria-hidden="true">😻</div>
+          <strong>Every universe's luckiest<br>cat: me, because I have you</strong>
+          <small>ILOVEYOUSOMUCH ♡</small>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Made with <span class="tiny-heart">♥</span>, a little birthday effort, and several extremely qualified cats.
+    </footer>
+  </main>
+
+  <aside class="music" aria-labelledby="music-title">
+    <div class="music-card">
+      <div class="music-heading">
+        <div class="music-icon" aria-hidden="true">🎶</div>
+        <div>
+          <p class="section-label">our little soundtrack</p>
+          <h2 id="music-title">For you, just the way you are</h2>
+          <p class="music-note">Tap play once; it keeps playing while you browse ♡</p>
+        </div>
+      </div>
+      <iframe
+        class="spotify-player"
+        title="Spotify player for Just the Way You Are by Bruno Mars"
+        src="https://open.spotify.com/embed/track/7BqBn9nzAq8spo5e7cZ0dJ?utm_source=generator"
+        loading="lazy"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin">
+      </iframe>
+      <a
+        class="spotify-link"
+        href="https://open.spotify.com/track/7BqBn9nzAq8spo5e7cZ0dJ"
+        target="_blank"
+        rel="noopener noreferrer">Open in Spotify ↗</a>
+    </div>
+  </aside>
+
+  <script>
+    const openButton = document.querySelector("#open-letter");
+    const letter = document.querySelector("#birthday-letter");
+
+    openButton.addEventListener("click", () => {
+      const isOpening = letter.hidden;
+      letter.hidden = !isOpening;
+      openButton.setAttribute("aria-expanded", String(isOpening));
+      openButton.textContent = isOpening ? "Close your letter" : "Open your letter";
+
+      if (isOpening) {
+        for (let i = 0; i < 9; i += 1) {
+          const heart = document.createElement("span");
+          heart.className = "heart";
+          heart.textContent = ["💗", "💕", "💖"][i % 3];
+          heart.style.left = `${42 + Math.random() * 16}vw`;
+          heart.style.top = `${48 + Math.random() * 15}vh`;
+          heart.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
+          document.body.append(heart);
+          window.setTimeout(() => heart.remove(), 1800);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
